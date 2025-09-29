@@ -1,131 +1,41 @@
-# 📰 Lista de Publicaciones con React
+Desafío: Lista de Publicaciones con React
+1. Creación del proyecto
+Crea un nuevo proyecto con Vite + React.
 
-Una aplicación web moderna que muestra publicaciones dinámicas obtenidas desde la API JSONPlaceholder, desarrollada con React, Vite y Bootstrap.
+npm create vite@latest nombre-del-proyecto cd nombre-del-proyecto npm install npm run dev
+Verifica que el proyecto arranca correctamente.
 
-![React](https://img.shields.io/badge/React-18.2.0-61DAFB?style=for-the-badge&logo=react&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-4.4.5-646CFF?style=for-the-badge&logo=vite&logoColor=white)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3.8-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
+2. Estructura de componentes
+Crea al menos dos componentes:
 
-## ✨ Características
+App.jsx: será el componente principal.
 
-- 🎯 **Componentes React** con estructura modular
-- 🔄 **Estados dinámicos** con useState para manejo de datos
-- ⚡ **Efectos** con useEffect para ciclo de vida
-- 🌐 **Consumo de API** externa (JSONPlaceholder)
-- 📱 **Diseño responsive** - 5 columnas en desktop, adaptable en móvil
-- 🎨 **Paleta de colores personalizada** - Amethyst Wisteria Twilight
-- ⏳ **Estados de carga** con spinner animado
-- ❌ **Manejo de errores** robusto con reintentos
-- 🔢 **Limitado a 10 publicaciones** para mejor rendimiento
+PostsList.jsx: mostrará la lista de publicaciones obtenidas desde la API.
 
-## 🖥️ Demostración
+3. Manejo de estado (useState)
+En PostsList.jsx, define un estado llamado posts que almacenará las publicaciones.
 
-La aplicación muestra:
-- **Header centrado** con gradiente morado
-- **Grid responsive** que se adapta al tamaño de pantalla:
-  - 📱 Móvil: 1 columna
-  - 📟 Tablet: 2 columnas  
-  - 💻 Desktop pequeño: 3 columnas
-  - 🖥️ Desktop grande: 5 columnas
-- **Tarjetas elegantes** con efectos hover
-- **Loading spinner** mientras carga
-- **Botón de recarga** para actualizar datos
+Inicialízalo como un arreglo vacío.
 
-## 🚀 Instalación y uso
+4. Efectos (useEffect) y consumo de API
+Usa useEffect para hacer una petición a la API al montar el componente.
 
-### Prerrequisitos
-- Node.js 16+ 
-- npm o yarn
+Endpoint:
 
-### Instalación
-```bash
-# Clonar el repositorio
-git clone [URL-del-repositorio]
+https://jsonplaceholder.typicode.com/posts
+Una vez recibida la respuesta, guarda los datos en el estado posts.
 
-# Navegar al directorio
-cd Lista-de-Publicaciones-con-React
+5. Renderización de datos
+Muestra en la interfaz los títulos y cuerpos (title y body) de cada publicación.
 
-# Instalar dependencias
-npm install
+Puedes usar una lista <ul> con <li> o tarjetas con <div>.
 
-# Ejecutar en modo desarrollo
-npm run dev
+6. Extras opcionales (si quieres ir más allá 🚀)
+Agrega un loading mientras los datos se cargan.
 
-# Abrir http://localhost:5173 en el navegador
-```
+Agrega un mensaje de error si la petición falla.
 
-### Scripts disponibles
-```bash
-npm run dev      # Servidor de desarrollo
-npm run build    # Compilar para producción
-npm run preview  # Vista previa de producción
-npm run lint     # Análisis de código
-```
+Limita la lista a las primeras 10 publicaciones.
 
-## 🏗️ Estructura del proyecto
-
-```
-src/
-├── components/
-│   ├── App.jsx          # Componente principal
-│   └── PostList.jsx     # Lista de publicaciones
-├── styles/
-│   ├── bootstrap-mod.css # Bootstrap personalizado
-│   ├── custom.css       # Estilos personalizados
-│   └── index.css        # Estilos base
-└── main.jsx            # Punto de entrada
-```
-
-## 🛠️ Tecnologías utilizadas
-
-- **React 18.2.0** - Biblioteca para interfaces de usuario
-- **Vite 4.4.5** - Herramienta de construcción rápida
-- **Bootstrap 5.3.8** - Framework CSS responsive
-- **JSONPlaceholder API** - API de prueba para datos
-- **Inter Font** - Tipografía moderna de Google Fonts
-
-## 📋 Funcionalidades implementadas
-
-### Requerimientos básicos ✅
-- [x] Proyecto creado con Vite
-- [x] Componentes estructurados (App.jsx, PostList.jsx)  
-- [x] Estados con useState (posts, loading, error)
-- [x] Efectos con useEffect (llamada a API al montar)
-- [x] Consumo de API externa (JSONPlaceholder)
-- [x] Renderización dinámica de datos (title, body)
-
-### Extras implementados 🚀
-- [x] Loading spinner durante la carga
-- [x] Manejo completo de errores
-- [x] Limitado a primeras 10 publicaciones
-- [x] Diseño responsive con Bootstrap
-- [x] Paleta de colores personalizada
-- [x] Animaciones y efectos visuales
-- [x] Botón de recarga funcional
-
-## 🎨 Diseño
-
-La aplicación utiliza una paleta de colores **Amethyst Wisteria Twilight** con tonos lilas y morados que crean una experiencia visual moderna y elegante.
-
-## 🤝 Contribuciones
-
-¡Las contribuciones son bienvenidas! Si tienes sugerencias o mejoras:
-
-1. Fork el proyecto
-2. Crea una rama para tu feature (`git checkout -b feature/nueva-funcionalidad`)
-3. Commit tus cambios (`git commit -m 'Agregar nueva funcionalidad'`)
-4. Push a la rama (`git push origin feature/nueva-funcionalidad`)
-5. Abre un Pull Request
-
-## 📄 Licencia
-
-Este proyecto está bajo la Licencia MIT - mira el archivo [LICENSE](LICENSE) para más detalles.
-
-## 👤 Autor
-
-**Tu Nombre**
-- GitHub: [@tu-usuario](https://github.com/tu-usuario)
-
----
-
-⭐ **¡Dale una estrella si te gustó este proyecto!** ⭐
+7. Resultado esperado
+Al abrir tu aplicación, deberías ver en pantalla una lista de publicaciones obtenidas desde la API, renderizadas dinámicamente gracias al uso de useState, useEffect y el consumo del recurso externo.
