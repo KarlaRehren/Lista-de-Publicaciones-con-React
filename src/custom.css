@@ -1,0 +1,161 @@
+/* Font personalizado */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* SOLO COLORES PERSONALIZADOS - Variables Bootstrap se manejan en bootstrap-mod.css */
+:root {
+  /* Nuestra paleta personalizada SOLAMENTE */
+  --warm-peach: #FCE5CC;
+  --primary-purple: #8B5CF6;
+  --deep-purple: #7C3AED;
+  --amethyst: #A855F7;
+  --wisteria: #C084FC;
+  --soft-lavender: #DDD6FE;
+  --pale-purple: #F3E8FF;
+  --dark-purple: #5B21B6;
+  --bright-lilac: #D8B4FE;
+}
+
+/* Fondo global - font y variables Bootstrap se manejan en bootstrap-mod.css */
+html, body {
+  background-color: var(--warm-peach) !important;
+}
+
+#root {
+  background-color: var(--warm-peach) !important;
+  min-height: 100vh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Container principal */
+.container-fluid {
+  background: linear-gradient(180deg, var(--pale-purple) 0%, var(--warm-peach) 15%, var(--warm-peach) 85%, var(--pale-purple) 100%) !important;
+  min-height: 100vh !important;
+  padding: 0 1rem !important;
+}
+
+/* DESACTIVAR CSS Grid - usar solo Bootstrap responsiveness */
+/* main.row {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 1rem !important;
+  margin: 0 !important;
+  padding: 0 !important;
+} */
+
+/* DESACTIVAR sobrescrituras - dejar que Bootstrap maneje las columnas */
+/* main.row [class*="col-"] {
+  width: auto !important;
+  flex: none !important;
+  max-width: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+} */
+
+/* Bootstrap mantiene su comportamiento normal */
+
+/* Cards optimizadas para CSS Grid */
+.card {
+  border: 2px solid var(--warm-peach) !important;
+  background: linear-gradient(145deg, var(--warm-peach) 0%, var(--pale-purple) 100%) !important;
+  animation: fadeIn 0.5s ease-out;
+  transition: all 0.3s ease;
+  width: 100% !important;
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 1rem 2rem rgba(139, 92, 246, 0.35) !important;
+  border-color: var(--amethyst) !important;
+  background: linear-gradient(145deg, var(--warm-peach) 0%, var(--soft-lavender) 100%) !important;
+}
+
+/* Forzar paleta de colores en componentes Bootstrap */
+.bg-primary {
+  background-color: var(--primary-purple) !important;
+}
+
+.text-primary {
+  color: var(--primary-purple) !important;
+}
+
+.btn-primary {
+  background-color: var(--primary-purple) !important;
+  border-color: var(--primary-purple) !important;
+}
+
+.btn-danger {
+  background-color: var(--deep-purple) !important;
+  border-color: var(--deep-purple) !important;
+}
+
+.btn-light {
+  background-color: var(--soft-lavender) !important;
+  border-color: var(--soft-lavender) !important;
+  color: var(--dark-purple) !important;
+}
+
+.badge.bg-primary {
+  background-color: var(--primary-purple) !important;
+}
+
+.alert-info {
+  background-color: var(--bright-lilac) !important;
+  border-color: var(--wisteria) !important;
+  color: var(--dark-purple) !important;
+}
+
+.alert-danger {
+  background-color: var(--pale-purple) !important;
+  border-color: var(--deep-purple) !important;
+  color: var(--deep-purple) !important;
+}
+
+.spinner-border.text-primary {
+  color: var(--primary-purple) !important;
+}
+
+/* Header con gradiente de nuestra paleta */
+.bg-primary.bg-gradient {
+  background: linear-gradient(135deg, var(--amethyst) 0%, var(--primary-purple) 30%, var(--deep-purple) 70%, var(--dark-purple) 100%) !important;
+  border: 2px solid var(--warm-peach) !important;
+}
+
+.bg-primary.bg-gradient .display-4,
+.bg-primary.bg-gradient .lead {
+  color: var(--warm-peach) !important;
+}
+
+/* Títulos */
+.card-title {
+  color: var(--deep-purple) !important;
+}
+
+.text-muted {
+  color: var(--primary-purple) !important;
+  opacity: 0.7;
+}
+
+/* Animación */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive adicional para móviles */
+@media (max-width: 575px) {
+  .display-4 {
+    font-size: 2rem !important;
+  }
+  
+  .lead {
+    font-size: 1rem !important;
+  }
+  
+  .p-4 {
+    padding: 1rem !important;
+  }
+}
